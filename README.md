@@ -6,6 +6,7 @@
 
 ```text
 .
+├── QUY_UOC.md                            # Tài liệu quy ước chung bắt buộc
 ├── README.md                             # Tổng quan dự án và hướng dẫn chạy
 ├── requirements.txt                      # Danh sách thư viện Python
 ├── data/
@@ -34,10 +35,23 @@
    ```bash
    pip install -r requirements.txt
    ```
+2. **Đọc quy ước chung trước khi code:** Xem chi tiết tại [QUY_UOC.md](QUY_UOC.md).
+3. **Đọc đúng file dữ liệu chuẩn  của nhóm:**
+   ```python
+   import pandas as pd
+
+   # Lưu ý: giữ country_id không bị nhận nhầm 'NA' (Namibia) nếu có thao tác viết hoa mã ISO
+   df = pd.read_csv(
+       "data/processed/world_bank_2010_2023.csv",
+       keep_default_na=True,
+       na_values=[""],
+   )
+   ```
+   *(Mã `country_id` trong file chuẩn đang là chữ thường 2 ký tự, ví dụ Namibia = `na`, nên đọc mặc định bằng `pd.read_csv("data/processed/world_bank_2010_2023.csv")` vẫn giữ nguyên `'na'`; tuy nhiên cần lưu ý khi chuyển sang chữ hoa `NA` cho ISO-2.)*
 
 ## Trạng thái tiến độ
 
-- [ ] **Giai đoạn 0:** Chốt quy ước chung, cấu trúc thư mục, tên file và quy tắc xử lý dữ liệu (`QUY_UOC.md`).
+- [x] **Giai đoạn 0:** Chốt quy ước chung, cấu trúc thư mục, tên file và quy tắc xử lý dữ liệu (`QUY_UOC.md`).
 - [ ] **Giai đoạn 1 (TV1):** Hoàn thành `notebooks/TV1_data_quality.ipynb`, bàn giao `data/processed/world_bank_2010_2023.csv`, bảng chất lượng, từ điển dữ liệu, bảng kiểm tra `country_id` cho TV2 và 2 biểu đồ missingness.
 - [ ] **Giai đoạn 2 (TV2, TV3, TV4, TV5):** Phân tích song song và dựng khung dashboard.
 - [ ] **Giai đoạn 3–5:** Kiểm tra chéo, tích hợp, kiểm thử và hoàn thiện báo cáo cuối.
