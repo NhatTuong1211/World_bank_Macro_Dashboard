@@ -52,6 +52,6 @@
 ## Trạng thái tiến độ
 
 - [x] **Giai đoạn 0:** Chốt quy ước chung, cấu trúc thư mục, tên file và quy tắc xử lý dữ liệu (`QUY_UOC.md`).
-- [ ] **Giai đoạn 1 (TV1):** Hoàn thành `notebooks/TV1_data_quality.ipynb`, bàn giao `data/processed/world_bank_2010_2023.csv`, bảng chất lượng, từ điển dữ liệu, bảng kiểm tra `country_id` cho TV2 và 2 biểu đồ missingness.
+- [x] **Giai đoạn 1 (TV1):** Hoàn thành `notebooks/TV1_data_quality.ipynb`, bàn giao `data/processed/world_bank_2010_2023.csv`, bảng chất lượng, từ điển dữ liệu, bảng kiểm tra `country_id` và 2 biểu đồ missingness.
 - [ ] **Giai đoạn 2 (TV2, TV3, TV4, TV5):** Phân tích song song và dựng khung dashboard.
 - [ ] **Giai đoạn 3–5:** Kiểm tra chéo, tích hợp, kiểm thử và hoàn thiện báo cáo cuối.

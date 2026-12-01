@@ -1,0 +1,218 @@
+﻿country_id,country_name,valid_years_unemployment,valid_years_gdp_per_capita,code_length,is_regional_aggregate,iso2_status,iso2_upper_for_mapping,technical_note_for_TV2
+ad,Andorra,0,14,2,False,iso2_official,AD,Mã quốc gia ISO-2 chuẩn
+ae,United Arab Emirates,14,14,2,False,iso2_official,AE,Mã quốc gia ISO-2 chuẩn
+af,Afghanistan,14,14,2,False,iso2_official,AF,Mã quốc gia ISO-2 chuẩn
+ag,Antigua and Barbuda,0,14,2,False,iso2_official,AG,Mã quốc gia ISO-2 chuẩn
+al,Albania,14,14,2,False,iso2_official,AL,Mã quốc gia ISO-2 chuẩn
+am,Armenia,14,14,2,False,iso2_official,AM,Mã quốc gia ISO-2 chuẩn
+ao,Angola,14,14,2,False,iso2_official,AO,Mã quốc gia ISO-2 chuẩn
+ar,Argentina,14,14,2,False,iso2_official,AR,Mã quốc gia ISO-2 chuẩn
+as,American Samoa,0,13,2,False,iso2_official,AS,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+at,Austria,14,14,2,False,iso2_official,AT,Mã quốc gia ISO-2 chuẩn
+au,Australia,14,14,2,False,iso2_official,AU,Mã quốc gia ISO-2 chuẩn
+aw,Aruba,0,14,2,False,iso2_official,AW,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+az,Azerbaijan,14,14,2,False,iso2_official,AZ,Mã quốc gia ISO-2 chuẩn
+ba,Bosnia and Herzegovina,14,14,2,False,iso2_official,BA,Mã quốc gia ISO-2 chuẩn
+bb,Barbados,14,14,2,False,iso2_official,BB,Mã quốc gia ISO-2 chuẩn
+bd,Bangladesh,14,14,2,False,iso2_official,BD,Mã quốc gia ISO-2 chuẩn
+be,Belgium,14,14,2,False,iso2_official,BE,Mã quốc gia ISO-2 chuẩn
+bf,Burkina Faso,14,14,2,False,iso2_official,BF,Mã quốc gia ISO-2 chuẩn
+bg,Bulgaria,14,14,2,False,iso2_official,BG,Mã quốc gia ISO-2 chuẩn
+bh,Bahrain,14,14,2,False,iso2_official,BH,Mã quốc gia ISO-2 chuẩn
+bi,Burundi,14,14,2,False,iso2_official,BI,Mã quốc gia ISO-2 chuẩn
+bj,Benin,14,14,2,False,iso2_official,BJ,Mã quốc gia ISO-2 chuẩn
+bm,Bermuda,0,14,2,False,iso2_official,BM,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+bn,Brunei Darussalam,14,14,2,False,iso2_official,BN,Mã quốc gia ISO-2 chuẩn
+bo,Bolivia,14,14,2,False,iso2_official,BO,Mã quốc gia ISO-2 chuẩn
+br,Brazil,14,14,2,False,iso2_official,BR,Mã quốc gia ISO-2 chuẩn
+bs,"Bahamas, The",14,14,2,False,iso2_official,BS,Mã quốc gia ISO-2 chuẩn
+bt,Bhutan,14,13,2,False,iso2_official,BT,Mã quốc gia ISO-2 chuẩn
+bw,Botswana,14,14,2,False,iso2_official,BW,Mã quốc gia ISO-2 chuẩn
+by,Belarus,14,14,2,False,iso2_official,BY,Mã quốc gia ISO-2 chuẩn
+bz,Belize,14,14,2,False,iso2_official,BZ,Mã quốc gia ISO-2 chuẩn
+ca,Canada,14,14,2,False,iso2_official,CA,Mã quốc gia ISO-2 chuẩn
+cd,"Congo, Dem. Rep.",14,14,2,False,iso2_official,CD,Mã quốc gia ISO-2 chuẩn
+cf,Central African Republic,13,14,2,False,iso2_official,CF,Mã quốc gia ISO-2 chuẩn
+cg,"Congo, Rep.",14,14,2,False,iso2_official,CG,Mã quốc gia ISO-2 chuẩn
+ch,Switzerland,14,14,2,False,iso2_official,CH,Mã quốc gia ISO-2 chuẩn
+ci,Cote d'Ivoire,14,14,2,False,iso2_official,CI,Mã quốc gia ISO-2 chuẩn
+cl,Chile,14,14,2,False,iso2_official,CL,Mã quốc gia ISO-2 chuẩn
+cm,Cameroon,14,14,2,False,iso2_official,CM,Mã quốc gia ISO-2 chuẩn
+cn,China,14,14,2,False,iso2_official,CN,Mã quốc gia ISO-2 chuẩn
+co,Colombia,14,14,2,False,iso2_official,CO,Mã quốc gia ISO-2 chuẩn
+cr,Costa Rica,14,14,2,False,iso2_official,CR,Mã quốc gia ISO-2 chuẩn
+cu,Cuba,14,11,2,False,iso2_official,CU,Mã quốc gia ISO-2 chuẩn
+cv,Cabo Verde,14,14,2,False,iso2_official,CV,Mã quốc gia ISO-2 chuẩn
+cw,Curacao,0,14,2,False,iso2_official,CW,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+cy,Cyprus,14,14,2,False,iso2_official,CY,Mã quốc gia ISO-2 chuẩn
+cz,Czechia,14,14,2,False,iso2_official,CZ,Mã quốc gia ISO-2 chuẩn
+de,Germany,14,14,2,False,iso2_official,DE,Mã quốc gia ISO-2 chuẩn
+dj,Djibouti,14,14,2,False,iso2_official,DJ,Mã quốc gia ISO-2 chuẩn
+dk,Denmark,14,14,2,False,iso2_official,DK,Mã quốc gia ISO-2 chuẩn
+dm,Dominica,0,14,2,False,iso2_official,DM,Mã quốc gia ISO-2 chuẩn
+do,Dominican Republic,14,14,2,False,iso2_official,DO,Mã quốc gia ISO-2 chuẩn
+dz,Algeria,14,14,2,False,iso2_official,DZ,Mã quốc gia ISO-2 chuẩn
+ec,Ecuador,14,14,2,False,iso2_official,EC,Mã quốc gia ISO-2 chuẩn
+ee,Estonia,14,14,2,False,iso2_official,EE,Mã quốc gia ISO-2 chuẩn
+eg,"Egypt, Arab Rep.",14,14,2,False,iso2_official,EG,Mã quốc gia ISO-2 chuẩn
+er,Eritrea,14,2,2,False,iso2_official,ER,Mã quốc gia ISO-2 chuẩn
+es,Spain,14,14,2,False,iso2_official,ES,Mã quốc gia ISO-2 chuẩn
+et,Ethiopia,14,14,2,False,iso2_official,ET,Mã quốc gia ISO-2 chuẩn
+fi,Finland,14,14,2,False,iso2_official,FI,Mã quốc gia ISO-2 chuẩn
+fj,Fiji,14,14,2,False,iso2_official,FJ,Mã quốc gia ISO-2 chuẩn
+fm,"Micronesia, Fed. Sts.",0,14,2,False,iso2_official,FM,Mã quốc gia ISO-2 chuẩn
+fo,Faroe Islands,0,14,2,False,iso2_official,FO,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+fr,France,14,14,2,False,iso2_official,FR,Mã quốc gia ISO-2 chuẩn
+ga,Gabon,14,14,2,False,iso2_official,GA,Mã quốc gia ISO-2 chuẩn
+gb,United Kingdom,14,14,2,False,iso2_official,GB,Mã quốc gia ISO-2 chuẩn
+gd,Grenada,0,14,2,False,iso2_official,GD,Mã quốc gia ISO-2 chuẩn
+ge,Georgia,14,14,2,False,iso2_official,GE,Mã quốc gia ISO-2 chuẩn
+gh,Ghana,14,14,2,False,iso2_official,GH,Mã quốc gia ISO-2 chuẩn
+gi,Gibraltar,0,0,2,False,iso2_official,GI,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+gl,Greenland,0,12,2,False,iso2_official,GL,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+gm,"Gambia, The",14,14,2,False,iso2_official,GM,Mã quốc gia ISO-2 chuẩn
+gn,Guinea,14,14,2,False,iso2_official,GN,Mã quốc gia ISO-2 chuẩn
+gq,Equatorial Guinea,14,14,2,False,iso2_official,GQ,Mã quốc gia ISO-2 chuẩn
+gr,Greece,14,14,2,False,iso2_official,GR,Mã quốc gia ISO-2 chuẩn
+gt,Guatemala,14,14,2,False,iso2_official,GT,Mã quốc gia ISO-2 chuẩn
+gu,Guam,14,13,2,False,iso2_official,GU,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+gw,Guinea-Bissau,14,14,2,False,iso2_official,GW,Mã quốc gia ISO-2 chuẩn
+gy,Guyana,14,14,2,False,iso2_official,GY,Mã quốc gia ISO-2 chuẩn
+hk,"Hong Kong SAR, China",14,14,2,False,iso2_official,HK,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+hn,Honduras,14,14,2,False,iso2_official,HN,Mã quốc gia ISO-2 chuẩn
+hr,Croatia,14,14,2,False,iso2_official,HR,Mã quốc gia ISO-2 chuẩn
+ht,Haiti,14,14,2,False,iso2_official,HT,Mã quốc gia ISO-2 chuẩn
+hu,Hungary,14,14,2,False,iso2_official,HU,Mã quốc gia ISO-2 chuẩn
+id,Indonesia,14,14,2,False,iso2_official,ID,Mã quốc gia ISO-2 chuẩn
+ie,Ireland,14,14,2,False,iso2_official,IE,Mã quốc gia ISO-2 chuẩn
+il,Israel,14,14,2,False,iso2_official,IL,Mã quốc gia ISO-2 chuẩn
+im,Isle of Man,0,12,2,False,iso2_official,IM,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+in,India,14,14,2,False,iso2_official,IN,Mã quốc gia ISO-2 chuẩn
+iq,Iraq,14,14,2,False,iso2_official,IQ,Mã quốc gia ISO-2 chuẩn
+ir,"Iran, Islamic Rep.",14,14,2,False,iso2_official,IR,Mã quốc gia ISO-2 chuẩn
+is,Iceland,14,14,2,False,iso2_official,IS,Mã quốc gia ISO-2 chuẩn
+it,Italy,14,14,2,False,iso2_official,IT,Mã quốc gia ISO-2 chuẩn
+jg,Channel Islands,14,14,2,False,non_iso2_world_bank_special,JG,Mã World Bank riêng cho Channel Islands (không có trong ISO-2; ISO tách thành JE và GG) -> TV2 cần ghi vào danh sách không ghép trực tiếp được.
+jm,Jamaica,14,14,2,False,iso2_official,JM,Mã quốc gia ISO-2 chuẩn
+jo,Jordan,14,14,2,False,iso2_official,JO,Mã quốc gia ISO-2 chuẩn
+jp,Japan,14,14,2,False,iso2_official,JP,Mã quốc gia ISO-2 chuẩn
+ke,Kenya,14,14,2,False,iso2_official,KE,Mã quốc gia ISO-2 chuẩn
+kg,Kyrgyz Republic,14,14,2,False,iso2_official,KG,Mã quốc gia ISO-2 chuẩn
+kh,Cambodia,14,14,2,False,iso2_official,KH,Mã quốc gia ISO-2 chuẩn
+ki,Kiribati,0,14,2,False,iso2_official,KI,Mã quốc gia ISO-2 chuẩn
+km,Comoros,14,14,2,False,iso2_official,KM,Mã quốc gia ISO-2 chuẩn
+kn,St. Kitts and Nevis,0,14,2,False,iso2_official,KN,Mã quốc gia ISO-2 chuẩn
+kp,"Korea, Dem. People's Rep.",14,0,2,False,iso2_official,KP,Mã quốc gia ISO-2 chuẩn
+kr,"Korea, Rep.",14,14,2,False,iso2_official,KR,Mã quốc gia ISO-2 chuẩn
+kw,Kuwait,14,14,2,False,iso2_official,KW,Mã quốc gia ISO-2 chuẩn
+ky,Cayman Islands,0,14,2,False,iso2_official,KY,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+kz,Kazakhstan,14,14,2,False,iso2_official,KZ,Mã quốc gia ISO-2 chuẩn
+la,Lao PDR,14,14,2,False,iso2_official,LA,Mã quốc gia ISO-2 chuẩn
+lb,Lebanon,14,13,2,False,iso2_official,LB,Mã quốc gia ISO-2 chuẩn
+lc,St. Lucia,14,14,2,False,iso2_official,LC,Mã quốc gia ISO-2 chuẩn
+li,Liechtenstein,0,13,2,False,iso2_official,LI,Mã quốc gia ISO-2 chuẩn
+lk,Sri Lanka,14,14,2,False,iso2_official,LK,Mã quốc gia ISO-2 chuẩn
+lr,Liberia,14,14,2,False,iso2_official,LR,Mã quốc gia ISO-2 chuẩn
+ls,Lesotho,14,14,2,False,iso2_official,LS,Mã quốc gia ISO-2 chuẩn
+lt,Lithuania,14,14,2,False,iso2_official,LT,Mã quốc gia ISO-2 chuẩn
+lu,Luxembourg,14,14,2,False,iso2_official,LU,Mã quốc gia ISO-2 chuẩn
+lv,Latvia,14,14,2,False,iso2_official,LV,Mã quốc gia ISO-2 chuẩn
+ly,Libya,14,14,2,False,iso2_official,LY,Mã quốc gia ISO-2 chuẩn
+ma,Morocco,14,14,2,False,iso2_official,MA,Mã quốc gia ISO-2 chuẩn
+mc,Monaco,0,14,2,False,iso2_official,MC,Mã quốc gia ISO-2 chuẩn
+md,Moldova,14,14,2,False,iso2_official,MD,Mã quốc gia ISO-2 chuẩn
+me,Montenegro,14,14,2,False,iso2_official,ME,Mã quốc gia ISO-2 chuẩn
+mf,St. Martin (French part),0,4,2,False,iso2_official,MF,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+mg,Madagascar,14,14,2,False,iso2_official,MG,Mã quốc gia ISO-2 chuẩn
+mh,Marshall Islands,0,14,2,False,iso2_official,MH,Mã quốc gia ISO-2 chuẩn
+mk,North Macedonia,14,14,2,False,iso2_official,MK,Mã quốc gia ISO-2 chuẩn
+ml,Mali,14,14,2,False,iso2_official,ML,Mã quốc gia ISO-2 chuẩn
+mm,Myanmar,14,14,2,False,iso2_official,MM,Mã quốc gia ISO-2 chuẩn
+mn,Mongolia,14,14,2,False,iso2_official,MN,Mã quốc gia ISO-2 chuẩn
+mo,"Macao SAR, China",14,14,2,False,iso2_official,MO,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+mp,Northern Mariana Islands,0,13,2,False,iso2_official,MP,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+mr,Mauritania,14,14,2,False,iso2_official,MR,Mã quốc gia ISO-2 chuẩn
+mt,Malta,14,14,2,False,iso2_official,MT,Mã quốc gia ISO-2 chuẩn
+mu,Mauritius,14,14,2,False,iso2_official,MU,Mã quốc gia ISO-2 chuẩn
+mv,Maldives,14,14,2,False,iso2_official,MV,Mã quốc gia ISO-2 chuẩn
+mw,Malawi,14,14,2,False,iso2_official,MW,Mã quốc gia ISO-2 chuẩn
+mx,Mexico,14,14,2,False,iso2_official,MX,Mã quốc gia ISO-2 chuẩn
+my,Malaysia,14,14,2,False,iso2_official,MY,Mã quốc gia ISO-2 chuẩn
+mz,Mozambique,14,14,2,False,iso2_official,MZ,Mã quốc gia ISO-2 chuẩn
+na,Namibia,14,14,2,False,iso2_official,NA,LƯU Ý KỸ THUẬT: Namibia có mã 'na'; nếu đổi sang chữ hoa 'NA' và lưu/đọc CSV không có keep_default_na=False sẽ bị Pandas đọc thành NaN!
+nc,New Caledonia,14,13,2,False,iso2_official,NC,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+ne,Niger,14,14,2,False,iso2_official,NE,Mã quốc gia ISO-2 chuẩn
+ng,Nigeria,14,14,2,False,iso2_official,NG,Mã quốc gia ISO-2 chuẩn
+ni,Nicaragua,14,14,2,False,iso2_official,NI,Mã quốc gia ISO-2 chuẩn
+nl,Netherlands,14,14,2,False,iso2_official,NL,Mã quốc gia ISO-2 chuẩn
+no,Norway,14,14,2,False,iso2_official,NO,Mã quốc gia ISO-2 chuẩn
+np,Nepal,14,14,2,False,iso2_official,NP,Mã quốc gia ISO-2 chuẩn
+nr,Nauru,0,14,2,False,iso2_official,NR,Mã quốc gia ISO-2 chuẩn
+nz,New Zealand,14,14,2,False,iso2_official,NZ,Mã quốc gia ISO-2 chuẩn
+om,Oman,14,14,2,False,iso2_official,OM,Mã quốc gia ISO-2 chuẩn
+pa,Panama,14,14,2,False,iso2_official,PA,Mã quốc gia ISO-2 chuẩn
+pe,Peru,14,14,2,False,iso2_official,PE,Mã quốc gia ISO-2 chuẩn
+pf,French Polynesia,14,13,2,False,iso2_official,PF,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+pg,Papua New Guinea,14,14,2,False,iso2_official,PG,Mã quốc gia ISO-2 chuẩn
+ph,Philippines,14,14,2,False,iso2_official,PH,Mã quốc gia ISO-2 chuẩn
+pk,Pakistan,14,14,2,False,iso2_official,PK,Mã quốc gia ISO-2 chuẩn
+pl,Poland,14,14,2,False,iso2_official,PL,Mã quốc gia ISO-2 chuẩn
+pr,Puerto Rico,14,14,2,False,iso2_official,PR,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+ps,West Bank and Gaza,13,14,2,False,iso2_official,PS,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+pt,Portugal,14,14,2,False,iso2_official,PT,Mã quốc gia ISO-2 chuẩn
+pw,Palau,0,14,2,False,iso2_official,PW,Mã quốc gia ISO-2 chuẩn
+py,Paraguay,14,14,2,False,iso2_official,PY,Mã quốc gia ISO-2 chuẩn
+qa,Qatar,14,14,2,False,iso2_official,QA,Mã quốc gia ISO-2 chuẩn
+ro,Romania,14,14,2,False,iso2_official,RO,Mã quốc gia ISO-2 chuẩn
+rs,Serbia,14,14,2,False,iso2_official,RS,Mã quốc gia ISO-2 chuẩn
+ru,Russian Federation,14,14,2,False,iso2_official,RU,Mã quốc gia ISO-2 chuẩn
+rw,Rwanda,14,14,2,False,iso2_official,RW,Mã quốc gia ISO-2 chuẩn
+sa,Saudi Arabia,14,14,2,False,iso2_official,SA,Mã quốc gia ISO-2 chuẩn
+sb,Solomon Islands,14,14,2,False,iso2_official,SB,Mã quốc gia ISO-2 chuẩn
+sc,Seychelles,0,14,2,False,iso2_official,SC,Mã quốc gia ISO-2 chuẩn
+sd,Sudan,13,14,2,False,iso2_official,SD,Mã quốc gia ISO-2 chuẩn
+se,Sweden,14,14,2,False,iso2_official,SE,Mã quốc gia ISO-2 chuẩn
+sg,Singapore,14,14,2,False,iso2_official,SG,Mã quốc gia ISO-2 chuẩn
+si,Slovenia,14,14,2,False,iso2_official,SI,Mã quốc gia ISO-2 chuẩn
+sk,Slovak Republic,14,14,2,False,iso2_official,SK,Mã quốc gia ISO-2 chuẩn
+sl,Sierra Leone,14,14,2,False,iso2_official,SL,Mã quốc gia ISO-2 chuẩn
+sm,San Marino,0,13,2,False,iso2_official,SM,Mã quốc gia ISO-2 chuẩn
+sn,Senegal,14,14,2,False,iso2_official,SN,Mã quốc gia ISO-2 chuẩn
+so,Somalia,14,14,2,False,iso2_official,SO,Mã quốc gia ISO-2 chuẩn
+sr,Suriname,14,14,2,False,iso2_official,SR,Mã quốc gia ISO-2 chuẩn
+ss,South Sudan,14,6,2,False,iso2_official,SS,Mã quốc gia ISO-2 chuẩn
+st,Sao Tome and Principe,14,14,2,False,iso2_official,ST,Mã quốc gia ISO-2 chuẩn
+sv,El Salvador,14,14,2,False,iso2_official,SV,Mã quốc gia ISO-2 chuẩn
+sx,Sint Maarten (Dutch part),0,14,2,False,iso2_official,SX,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+sy,Syrian Arab Republic,14,13,2,False,iso2_official,SY,Mã quốc gia ISO-2 chuẩn
+sz,Eswatini,14,14,2,False,iso2_official,SZ,Mã quốc gia ISO-2 chuẩn
+tc,Turks and Caicos Islands,0,14,2,False,iso2_official,TC,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+td,Chad,14,14,2,False,iso2_official,TD,Mã quốc gia ISO-2 chuẩn
+tg,Togo,14,14,2,False,iso2_official,TG,Mã quốc gia ISO-2 chuẩn
+th,Thailand,14,14,2,False,iso2_official,TH,Mã quốc gia ISO-2 chuẩn
+tj,Tajikistan,14,14,2,False,iso2_official,TJ,Mã quốc gia ISO-2 chuẩn
+tl,Timor-Leste,14,14,2,False,iso2_official,TL,Mã quốc gia ISO-2 chuẩn
+tm,Turkmenistan,14,14,2,False,iso2_official,TM,Mã quốc gia ISO-2 chuẩn
+tn,Tunisia,14,14,2,False,iso2_official,TN,Mã quốc gia ISO-2 chuẩn
+to,Tonga,14,13,2,False,iso2_official,TO,Mã quốc gia ISO-2 chuẩn
+tr,Turkiye,14,14,2,False,iso2_official,TR,Mã quốc gia ISO-2 chuẩn
+tt,Trinidad and Tobago,14,14,2,False,iso2_official,TT,Mã quốc gia ISO-2 chuẩn
+tv,Tuvalu,0,14,2,False,iso2_official,TV,Mã quốc gia ISO-2 chuẩn
+tz,Tanzania,14,14,2,False,iso2_official,TZ,Mã quốc gia ISO-2 chuẩn
+ua,Ukraine,12,14,2,False,iso2_official,UA,Mã quốc gia ISO-2 chuẩn
+ug,Uganda,14,14,2,False,iso2_official,UG,Mã quốc gia ISO-2 chuẩn
+us,United States,14,14,2,False,iso2_official,US,Mã quốc gia ISO-2 chuẩn
+uy,Uruguay,14,14,2,False,iso2_official,UY,Mã quốc gia ISO-2 chuẩn
+uz,Uzbekistan,14,14,2,False,iso2_official,UZ,Mã quốc gia ISO-2 chuẩn
+vc,St. Vincent and the Grenadines,14,14,2,False,iso2_official,VC,Mã quốc gia ISO-2 chuẩn
+ve,"Venezuela, RB",14,5,2,False,iso2_official,VE,Mã quốc gia ISO-2 chuẩn
+vg,British Virgin Islands,0,0,2,False,iso2_official,VG,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+vi,Virgin Islands (U.S.),14,13,2,False,iso2_official,VI,Vùng lãnh thổ/đặc khu/đảo nhỏ — kiểm tra xem bản đồ mục tiêu có polygon riêng hay không.
+vn,Viet Nam,14,14,2,False,iso2_official,VN,Mã quốc gia ISO-2 chuẩn
+vu,Vanuatu,14,14,2,False,iso2_official,VU,Mã quốc gia ISO-2 chuẩn
+ws,Samoa,14,14,2,False,iso2_official,WS,Mã quốc gia ISO-2 chuẩn
+xk,Kosovo,0,14,2,False,non_iso2_world_bank_special,XK,Mã user-assigned của Kosovo (chưa phải ISO-2 chính thức; một số bản đồ dùng XKX/KOS) -> TV2 cần xử lý riêng hoặc ghi nhận giới hạn.
+ye,"Yemen, Rep.",14,14,2,False,iso2_official,YE,Mã quốc gia ISO-2 chuẩn
+za,South Africa,14,14,2,False,iso2_official,ZA,Mã quốc gia ISO-2 chuẩn
+zm,Zambia,14,14,2,False,iso2_official,ZM,Mã quốc gia ISO-2 chuẩn
+zw,Zimbabwe,14,14,2,False,iso2_official,ZW,Mã quốc gia ISO-2 chuẩn

@@ -1,0 +1,17 @@
+﻿column_name,meaning_vi,dtype,unit,valid_count,missing_count,missing_pct,scale_type,role,notes
+country_name,Tên quốc gia hoặc vùng lãnh thổ,string,Không có đơn vị,3038,0,0.0,Định danh,định danh,217 nền kinh tế theo danh mục World Bank
+country_id,Mã quốc gia/vùng lãnh thổ (2 ký tự viết thường),string,Mã 2 ký tự (ISO-2 / WB),3038,0,0.0,Định danh / Không gian,định danh,"Khóa ghép bản đồ; 215 mã ISO-2 chuẩn + 2 mã WB đặc biệt (jg, xk); lưu ý 'na' là Namibia"
+year,Năm quan sát,int64,Năm dương lịch,3038,0,0.0,Thời gian,thời gian,Phạm vi phân tích chuẩn: 2010–2023 (14 năm)
+Inflation (CPI %),Tỷ lệ lạm phát theo chỉ số giá tiêu dùng (CPI),float64,% thay đổi hằng năm,2569,469,15.44,Tỉ lệ,biến cốt lõi,Có thể âm (giảm phát) hoặc rất cao (siêu lạm phát); kiểm tra định nghĩa WDI
+GDP (Current USD),Tổng sản phẩm quốc nội theo giá hiện hành,float64,USD hiện hành,2933,105,3.46,Tỉ lệ,biến phụ,Chịu ảnh hưởng của lạm phát và tỷ giá hối đoái
+GDP per Capita (Current USD),GDP bình quân đầu người theo giá hiện hành,float64,USD hiện hành / người,2938,100,3.29,Tỉ lệ,biến cốt lõi,Phân phối lệch phải mạnh; toàn bộ giá trị hợp lệ > 0; chịu ảnh hưởng giá cả & tỷ giá
+Unemployment Rate (%),Tỷ lệ thất nghiệp trong lực lượng lao động,float64,%,2613,425,13.99,Tỉ lệ,biến cốt lõi,"Phạm vi hợp lệ quan sát: 0,10% – 35,36%"
+"Interest Rate (Real, %)",Lãi suất thực hằng năm,float64,%,1735,1303,42.89,Tỉ lệ,biến phụ,"Cảnh báo thiếu cao (42,89%); có thể nhận giá trị âm"
+"Inflation (GDP Deflator, %)",Lạm phát theo chỉ số giảm phát GDP,float64,% thay đổi hằng năm,2904,134,4.41,Tỉ lệ,biến phụ,Đo biến động giá toàn bộ hàng hóa/dịch vụ sản xuất trong nước
+GDP Growth (% Annual),Tốc độ tăng trưởng GDP thực hằng năm,float64,% thay đổi hằng năm,2912,126,4.15,Tỉ lệ,biến cốt lõi,Có thể âm (suy thoái) hoặc rất dương (phục hồi/khai thác tài nguyên)
+Current Account Balance (% GDP),Cán cân tài khoản vãng lai theo tỷ trọng GDP,float64,% GDP,2563,475,15.64,Tỉ lệ,biến phụ,Có thể âm (thâm hụt) hoặc dương (thặng dư)
+Government Expense (% of GDP),Chi tiêu chính phủ theo tỷ trọng GDP,float64,% GDP,1820,1218,40.09,Tỉ lệ,biến phụ,"Cảnh báo thiếu cao (40,09%)"
+Government Revenue (% of GDP),Thu ngân sách chính phủ theo tỷ trọng GDP,float64,% GDP,1829,1209,39.8,Tỉ lệ,biến phụ,"Cảnh báo thiếu cao (39,80%)"
+Tax Revenue (% of GDP),Thu từ thuế theo tỷ trọng GDP,float64,% GDP,1833,1205,39.66,Tỉ lệ,biến phụ,"Cảnh báo thiếu cao (39,66%)"
+Gross National Income (USD),Tổng thu nhập quốc dân (GNI),float64,USD hiện hành,2796,242,7.97,Tỉ lệ,biến phụ,Xác minh thêm định nghĩa Atlas/Current USD theo WDI khi dùng
+Public Debt (% of GDP),Nợ công chính phủ trung ương theo tỷ trọng GDP,float64,% GDP,852,2186,71.96,Tỉ lệ,biến phụ,"Cảnh báo thiếu rất cao (71,96%) — hạn chế suy luận diện rộng"
