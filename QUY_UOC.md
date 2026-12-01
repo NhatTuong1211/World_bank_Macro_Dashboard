@@ -149,6 +149,5 @@ Cả nhóm bắt buộc giữ nguyên cấu trúc thư mục sau và dùng **đ�
 
 ## 8. Quy tắc GitHub
 - **Không sửa trực tiếp file của thành viên khác** (mỗi người chỉ commit vào notebook, bảng/hình và file `.docx` thuộc phạm vi mình phụ trách).
-- **Không sửa file trong `data/raw/` và `data/processed/`** trừ TV1 khi có thông báo thống nhất của cả nhóm.
-- **Quy tắc nhánh (khuyến nghị):** Mỗi thành viên tạo nhánh riêng theo dạng `feat/tv2-descriptive`, `feat/tv3-relationships`, `feat/tv4-timeseries`, `feat/tv5-dashboard`, sau đó tạo Pull Request vào `main` để kiểm tra chéo.
+- **Không sửa file trong `data/raw/` và `data/processed/`** trừ khi có thông báo thống nhất của cả nhóm.
 - Luôn `git pull` trước khi làm việc và **kiểm tra kỹ không commit file rác** (`.DS_Store`, `.ipynb_checkpoints`, `~$*.docx` đã được chặn sẵn trong `.gitignore`).
