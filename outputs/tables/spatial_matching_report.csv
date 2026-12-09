@@ -1,0 +1,53 @@
+country_id,country_name,iso2_upper,iso3_mapped,Unemployment Rate (%),matched_geometry,is_missing_value,match_status
+aw,Aruba,AW,ABW,,False,True,unmatched_iso3_or_no_geometry
+ad,Andorra,AD,AND,,False,True,unmatched_iso3_or_no_geometry
+as,American Samoa,AS,ASM,,False,True,unmatched_iso3_or_no_geometry
+ag,Antigua and Barbuda,AG,ATG,,False,True,unmatched_iso3_or_no_geometry
+bh,Bahrain,BH,BHR,1.154,False,False,unmatched_iso3_or_no_geometry
+bm,Bermuda,BM,BMU,,False,True,unmatched_iso3_or_no_geometry
+bb,Barbados,BB,BRB,7.878,False,False,unmatched_iso3_or_no_geometry
+jg,Channel Islands,JG,JG,6.187,False,False,unmatched_iso3_or_no_geometry
+km,Comoros,KM,COM,3.776,False,False,unmatched_iso3_or_no_geometry
+cv,Cabo Verde,CV,CPV,11.971,False,False,unmatched_iso3_or_no_geometry
+cw,Curacao,CW,CUW,,False,True,unmatched_iso3_or_no_geometry
+ky,Cayman Islands,KY,CYM,,False,True,unmatched_iso3_or_no_geometry
+dm,Dominica,DM,DMA,,False,True,unmatched_iso3_or_no_geometry
+fo,Faroe Islands,FO,FRO,,False,True,unmatched_iso3_or_no_geometry
+fm,"Micronesia, Fed. Sts.",FM,FSM,,False,True,unmatched_iso3_or_no_geometry
+gi,Gibraltar,GI,GIB,,False,True,unmatched_iso3_or_no_geometry
+gd,Grenada,GD,GRD,,False,True,unmatched_iso3_or_no_geometry
+gl,Greenland,GL,GRL,,True,True,missing_value_in_target_year
+gu,Guam,GU,GUM,5.363,False,False,unmatched_iso3_or_no_geometry
+hk,"Hong Kong SAR, China",HK,HKG,2.949,False,False,unmatched_iso3_or_no_geometry
+im,Isle of Man,IM,IMN,,False,True,unmatched_iso3_or_no_geometry
+ki,Kiribati,KI,KIR,,False,True,unmatched_iso3_or_no_geometry
+kn,St. Kitts and Nevis,KN,KNA,,False,True,unmatched_iso3_or_no_geometry
+lc,St. Lucia,LC,LCA,11.092,False,False,unmatched_iso3_or_no_geometry
+li,Liechtenstein,LI,LIE,,False,True,unmatched_iso3_or_no_geometry
+mo,"Macao SAR, China",MO,MAC,2.235,False,False,unmatched_iso3_or_no_geometry
+mf,St. Martin (French part),MF,MAF,,False,True,unmatched_iso3_or_no_geometry
+mc,Monaco,MC,MCO,,False,True,unmatched_iso3_or_no_geometry
+mv,Maldives,MV,MDV,4.241,False,False,unmatched_iso3_or_no_geometry
+mh,Marshall Islands,MH,MHL,,False,True,unmatched_iso3_or_no_geometry
+mt,Malta,MT,MLT,3.11,False,False,unmatched_iso3_or_no_geometry
+mp,Northern Mariana Islands,MP,MNP,,False,True,unmatched_iso3_or_no_geometry
+mu,Mauritius,MU,MUS,5.571,False,False,unmatched_iso3_or_no_geometry
+nr,Nauru,NR,NRU,,False,True,unmatched_iso3_or_no_geometry
+pw,Palau,PW,PLW,,False,True,unmatched_iso3_or_no_geometry
+ps,West Bank and Gaza,PS,PSE,,True,True,missing_value_in_target_year
+pf,French Polynesia,PF,PYF,11.749,False,False,unmatched_iso3_or_no_geometry
+sd,Sudan,SD,SDN,,True,True,missing_value_in_target_year
+sg,Singapore,SG,SGP,3.444,False,False,unmatched_iso3_or_no_geometry
+sm,San Marino,SM,SMR,,False,True,unmatched_iso3_or_no_geometry
+st,Sao Tome and Principe,ST,STP,9.071,False,False,unmatched_iso3_or_no_geometry
+sx,Sint Maarten (Dutch part),SX,SXM,,False,True,unmatched_iso3_or_no_geometry
+sc,Seychelles,SC,SYC,,False,True,unmatched_iso3_or_no_geometry
+tc,Turks and Caicos Islands,TC,TCA,,False,True,unmatched_iso3_or_no_geometry
+to,Tonga,TO,TON,2.262,False,False,unmatched_iso3_or_no_geometry
+tv,Tuvalu,TV,TUV,,False,True,unmatched_iso3_or_no_geometry
+ua,Ukraine,UA,UKR,,True,True,missing_value_in_target_year
+vc,St. Vincent and the Grenadines,VC,VCT,18.574,False,False,unmatched_iso3_or_no_geometry
+vg,British Virgin Islands,VG,VGB,,False,True,unmatched_iso3_or_no_geometry
+vi,Virgin Islands (U.S.),VI,VIR,12.32,False,False,unmatched_iso3_or_no_geometry
+ws,Samoa,WS,WSM,4.977,False,False,unmatched_iso3_or_no_geometry
+xk,Kosovo,XK,XKX,,False,True,unmatched_iso3_or_no_geometry

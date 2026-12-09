@@ -1,0 +1,5 @@
+variable_label,n_valid,mean_vs_median,skewness,distribution_note
+GDP Growth (% Annual),2912,Mean < Median,0.597,Lệch phải nhẹ
+Inflation (CPI %),2569,Mean > Median,15.84,Lệch phải mạnh
+Unemployment Rate (%),2613,Mean > Median,1.378,Lệch phải mạnh
+GDP per Capita (Current USD),2938,Mean > Median,3.037,Lệch phải mạnh
