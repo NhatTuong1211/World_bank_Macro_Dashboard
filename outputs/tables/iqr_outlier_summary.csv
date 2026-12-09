@@ -1,0 +1,6 @@
+﻿variable,q1,q3,iqr,lower_bound,upper_bound,n_outlier_candidates,outlier_pct
+GDP Growth (% Annual),0.997,5.355,4.358,-5.54,11.892,217,7.45
+Inflation (CPI %),1.381,6.284,4.902,-5.972,13.637,186,7.24
+Unemployment Rate (%),3.652,10.881,7.229,-7.192,21.724,87,3.33
+GDP per Capita (Current USD),2280.749,23727.025,21446.276,-29888.665,55896.438,223,7.59
+log10_GDP_per_Capita,3.358,4.375,1.017,1.832,5.901,0,0.0

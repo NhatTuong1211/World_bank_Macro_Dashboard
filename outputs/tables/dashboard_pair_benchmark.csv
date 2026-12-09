@@ -1,0 +1,35 @@
+﻿scope_type,period,rq_code,var_x,var_y,n_rows_in_scope,n_pair,n_missing_either,n_countries,pearson_r,spearman_rho,pearson_r_log10_gdp,n_removed_nonpositive_gdp
+YEAR,2010,RQ2,GDP Growth (% Annual),Inflation (CPI %),217,187,30,187,0.026335,0.191366,,
+YEAR,2010,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),217,186,31,186,-0.074364,0.234517,0.118842,0.0
+YEAR,2011,RQ2,GDP Growth (% Annual),Inflation (CPI %),217,190,27,190,-0.037924,0.294061,,
+YEAR,2011,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),217,186,31,186,-0.090623,0.214602,0.107036,0.0
+YEAR,2012,RQ2,GDP Growth (% Annual),Inflation (CPI %),217,189,28,189,-0.258575,0.251764,,
+YEAR,2012,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),217,185,32,185,-0.095317,0.197984,0.102877,0.0
+YEAR,2013,RQ2,GDP Growth (% Annual),Inflation (CPI %),217,188,29,188,-0.131793,0.281369,,
+YEAR,2013,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),217,185,32,185,-0.083538,0.203713,0.111661,0.0
+YEAR,2014,RQ2,GDP Growth (% Annual),Inflation (CPI %),217,188,29,188,-0.071729,0.166581,,
+YEAR,2014,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),217,185,32,185,-0.093244,0.180369,0.08955,0.0
+YEAR,2015,RQ2,GDP Growth (% Annual),Inflation (CPI %),217,186,31,186,-0.341581,-0.038582,,
+YEAR,2015,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),217,184,33,184,-0.1097,0.138937,0.05077,0.0
+YEAR,2016,RQ2,GDP Growth (% Annual),Inflation (CPI %),217,185,32,185,-0.270995,0.022114,,
+YEAR,2016,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),217,183,34,183,-0.12353,0.12494,0.027718,0.0
+YEAR,2017,RQ2,GDP Growth (% Annual),Inflation (CPI %),217,182,35,182,0.154627,0.049929,,
+YEAR,2017,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),217,183,34,183,-0.154407,0.096324,-0.007109,0.0
+YEAR,2018,RQ2,GDP Growth (% Annual),Inflation (CPI %),217,180,37,180,-0.134454,0.049261,,
+YEAR,2018,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),217,183,34,183,-0.177484,0.050483,-0.038118,0.0
+YEAR,2019,RQ2,GDP Growth (% Annual),Inflation (CPI %),217,180,37,180,-0.23851,-0.006385,,
+YEAR,2019,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),217,183,34,183,-0.195089,0.008259,-0.066222,0.0
+YEAR,2020,RQ2,GDP Growth (% Annual),Inflation (CPI %),217,175,42,175,-0.027696,0.286753,,
+YEAR,2020,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),217,182,35,182,-0.165762,0.031052,-0.053262,0.0
+YEAR,2021,RQ2,GDP Growth (% Annual),Inflation (CPI %),217,175,42,175,-0.16846,-0.108034,,
+YEAR,2021,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),217,182,35,182,-0.182795,0.011282,-0.07572,0.0
+YEAR,2022,RQ2,GDP Growth (% Annual),Inflation (CPI %),217,174,43,174,-0.129052,-0.22308,,
+YEAR,2022,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),217,181,36,181,-0.207991,-0.004487,-0.096668,0.0
+YEAR,2023,RQ2,GDP Growth (% Annual),Inflation (CPI %),217,166,51,166,-0.068487,-0.097762,,
+YEAR,2023,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),217,171,46,171,-0.204631,-0.001589,-0.105407,0.0
+SUBPERIOD,2010–2019,RQ2,GDP Growth (% Annual),Inflation (CPI %),2170,1855,315,191,-0.126364,0.132148,,
+SUBPERIOD,2010–2019,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),2170,1843,327,186,-0.118503,0.144135,0.050982,0.0
+SUBPERIOD,2020–2023,RQ2,GDP Growth (% Annual),Inflation (CPI %),868,690,178,176,-0.052239,0.174123,,
+SUBPERIOD,2020–2023,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),868,716,152,183,-0.194256,0.001259,-0.086619,0.0
+FULL_PERIOD,2010–2023,RQ2,GDP Growth (% Annual),Inflation (CPI %),3038,2545,493,191,-0.081772,0.131377,,
+FULL_PERIOD,2010–2023,RQ3,Unemployment Rate (%),GDP per Capita (Current USD),3038,2559,479,186,-0.141932,0.104886,0.011688,0.0

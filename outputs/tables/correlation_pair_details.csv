@@ -1,0 +1,10 @@
+﻿pair_group,var_x,var_y,n_pairwise,pearson_r,pearson_p_value_ref,spearman_rho,spearman_p_value_ref,abs_pearson_r
+PRIMARY,Unemployment Rate (%),GDP per Capita (Current USD),2559,-0.1419,0.0,0.1049,0.0,0.1419
+PRIMARY,GDP Growth (% Annual),Inflation (CPI %),2545,-0.0818,3.6e-05,0.1314,0.0,0.0818
+LOG10,Inflation (CPI %),log10_GDP_per_Capita,2555,-0.1586,0.0,-0.3604,0.0,0.1586
+LOG10,GDP Growth (% Annual),log10_GDP_per_Capita,2904,-0.0918,1e-06,-0.2276,0.0,0.0918
+LOG10,Unemployment Rate (%),log10_GDP_per_Capita,2559,0.0117,0.554544,0.1049,0.0,0.0117
+EXTENDED,GDP Growth (% Annual),Unemployment Rate (%),2545,-0.1259,0.0,-0.2125,0.0,0.1259
+EXTENDED,Inflation (CPI %),GDP per Capita (Current USD),2555,-0.1193,0.0,-0.3604,0.0,0.1193
+EXTENDED,GDP Growth (% Annual),GDP per Capita (Current USD),2904,-0.0369,0.046551,-0.2276,0.0,0.0369
+EXTENDED,Inflation (CPI %),Unemployment Rate (%),2388,0.0272,0.183391,-0.0153,0.455444,0.0272

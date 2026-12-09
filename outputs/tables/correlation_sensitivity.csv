@@ -1,0 +1,4 @@
+﻿pair_code,var_x,var_y,n_initial,n_iqr_excluded_trial,pearson_initial,spearman_initial,n_after_trial,pearson_after_trial,spearman_after_trial,delta_pearson,delta_spearman,pearson_sign_flipped,sensitivity_status,threshold_convention
+RQ2_PRIMARY,GDP Growth (% Annual),Inflation (CPI %),2545,331,-0.0818,0.1314,2214,0.1618,0.1873,0.2436,0.0559,True,SENSITIVE_TO_EXTREMES,Quy ước: |Δr|>=0.05 hoặc đổi dấu; |r|<0.1 là gần 0
+RQ3_RAW,Unemployment Rate (%),GDP per Capita (Current USD),2559,232,-0.1419,0.1049,2327,-0.0276,0.1793,0.1143,0.0744,False,SENSITIVE_TO_EXTREMES,Quy ước: |Δr|>=0.05 hoặc đổi dấu; |r|<0.1 là gần 0
+RQ3_LOG10,Unemployment Rate (%),log10_GDP_per_Capita,2559,87,0.0117,0.1049,2472,0.0305,0.1161,0.0189,0.0112,False,NEAR_ZERO_LINEAR,Quy ước: |Δr|>=0.05 hoặc đổi dấu; |r|<0.1 là gần 0

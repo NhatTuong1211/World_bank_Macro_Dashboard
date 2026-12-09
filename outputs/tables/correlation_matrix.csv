@@ -1,0 +1,9 @@
+﻿metric,variable,GDP Growth (% Annual),Inflation (CPI %),Unemployment Rate (%),GDP per Capita (Current USD)
+pearson_r,GDP Growth (% Annual),1.0,-0.081772,-0.125942,-0.036938
+pearson_r,Inflation (CPI %),-0.081772,1.0,0.027234,-0.119304
+pearson_r,Unemployment Rate (%),-0.125942,0.027234,1.0,-0.141932
+pearson_r,GDP per Capita (Current USD),-0.036938,-0.119304,-0.141932,1.0
+spearman_rho,GDP Growth (% Annual),1.0,0.131377,-0.21247,-0.227618
+spearman_rho,Inflation (CPI %),0.131377,1.0,-0.015281,-0.36042
+spearman_rho,Unemployment Rate (%),-0.21247,-0.015281,1.0,0.104886
+spearman_rho,GDP per Capita (Current USD),-0.227618,-0.36042,0.104886,1.0
