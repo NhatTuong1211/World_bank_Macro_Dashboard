@@ -9,7 +9,7 @@ import streamlit as st
 # 1. CẤU HÌNH TRANG & BẢNG MÀU OKABE-ITO / COLORBLIND-SAFE
 # ==============================================================================
 st.set_page_config(
-    page_title="Global Analysis: Economic Growth, Inflation & Labor Markets (2010–2023)",
+    page_title="Global Macro Dashboard",
     page_icon="🌐",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -106,13 +106,21 @@ st.markdown(
         max-width: 100% !important;
     }}
 
-    /* SIDEBAR TRÁI RỘNG RÃI (305PX) ĐỂ CHỨA TRỌN CHỮ KHÔNG BỊ TRÀN HAY CẮT */
+    /* SIDEBAR TRÁI RỘNG RÃI (305PX) KHI MỞ & THU GỌN HOÀN TOÀN KHI ĐÓNG */
     section[data-testid="stSidebar"] {{
         background-color: {COLORS["primary"]};
         border-right: none;
+    }}
+    section[data-testid="stSidebar"][aria-expanded="true"] {{
         min-width: 300px !important;
         max-width: 315px !important;
         width: 305px !important;
+    }}
+    section[data-testid="stSidebar"][aria-expanded="false"] {{
+        min-width: 0px !important;
+        max-width: 0px !important;
+        width: 0px !important;
+        margin-left: 0px !important;
     }}
     section[data-testid="stSidebar"] > div:first-child {{
         padding-left: 1rem !important;
@@ -287,11 +295,19 @@ st.markdown(
 
     /* TIÊU ĐỀ BỘ LỌC */
     .top-filter-header {{
-        font-size: 0.98rem;
-        font-weight: 700;
-        letter-spacing: 0.01em;
-        color: {COLORS["muted"]};
-        padding-top: 6px;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        color: #0F172A !important;
+        border-left: 4px solid {COLORS["primary"]};
+        padding-left: 10px;
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }}
+    div[data-baseweb="select"] > div,
+    div[data-testid="stNumberInput"] > div {{
+        background-color: #F8FAFC !important;
+        border-color: #CBD5E1 !important;
+        border-radius: 8px !important;
     }}
 
    /* HÀNG 2: 4 THẺ KPI DÀN NGANG (3 DÒNG CĂN TRÁI: TIÊU ĐỀ -> CON SỐ -> DÒNG PHỤ) */
@@ -299,14 +315,14 @@ st.markdown(
         background-color: {COLORS["card_bg"]};
         border: 1px solid {COLORS["border"]};
         border-radius: 10px;
-        padding: 14px 18px;
+        padding: 14px 16px;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
         text-align: left;
         margin-bottom: 12px;
-        overflow: hidden;
+        min-height: 128px;
     }}
     .kpi-sub-label {{
         font-size: 0.9rem;
@@ -327,11 +343,10 @@ st.markdown(
         white-space: nowrap;
     }}
     .kpi-sub-detail {{
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         color: {COLORS["muted"]};
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        line-height: 1.4;
+        white-space: normal;
         width: 100%;
     }}
 
@@ -412,17 +427,17 @@ def apply_tufte_style(fig: go.Figure, height: int = 300, show_legend: bool = Tru
 
 def render_kpi_card(value: str, title: str, detail: str, is_warn: bool = False):
     warn_cls = " warn" if is_warn else ""
+    num_color = COLORS["primary"]
     st.markdown(
         f"""
-        <div class="kpi-horizontal-card{warn_cls}">
-            <div class="kpi-sub-label">{title}</div>
-            <div class="kpi-big-num">{value}</div>
-            <div class="kpi-sub-detail">{detail}</div>
+        <div class="kpi-horizontal-card{warn_cls}" style="align-items: center; justify-content: center; text-align: center; min-height: 128px;">
+            <div class="kpi-sub-label" style="text-align: center;">{title}</div>
+            <div class="kpi-big-num" style="text-align: center; color: {num_color};">{value}</div>
+            <div class="kpi-sub-detail" style="text-align: center; white-space: normal; line-height: 1.4;">{detail}</div>
         </div>
         """,
         unsafe_allow_html=True,
     )
-
 
 def compute_corr_metrics(x: pd.Series, y: pd.Series) -> tuple[float, float]:
     if len(x) < 2:
@@ -432,28 +447,58 @@ def compute_corr_metrics(x: pd.Series, y: pd.Series) -> tuple[float, float]:
     return r, rho
 
 
+@st.cache_data(show_spinner=False)
+def build_choropleth_fig(df_map_sub: pd.DataFrame, map_var: str) -> go.Figure:
+    fig_choro = px.choropleth(
+        df_map_sub,
+        locations="Mã ISO",
+        color=map_var,
+        hover_name="Quốc gia",
+        hover_data={"Nhóm thu nhập": True, "iso2_upper": True, "Mã ISO": True, map_var: ":.2f"},
+        color_continuous_scale=CHORO_SCALE,
+    )
+    fig_choro.update_geos(
+        resolution=110,
+        showframe=False,
+        showcoastlines=True,
+        coastlinecolor="#CBD5E1",
+        showocean=False,
+        showlakes=False,
+        projection_type="equirectangular",
+    )
+    fig_choro.update_layout(
+        height=495,
+        margin=dict(l=0, r=0, t=8, b=0),
+        paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(size=13.5),
+    )
+    return fig_choro
+
+
 # ==============================================================================
 # 4. NẠP DỮ LIỆU CHUẨN BÀN GIAO TỪ TV1, TV2, TV3, TV4
 # ==============================================================================
-def resolve_project_root() -> Path:
+@st.cache_data(show_spinner=False)
+def resolve_project_root() -> str:
     here = Path(__file__).resolve().parent
     candidates = [
         here,
         here.parent,
         Path.cwd(),
-        Path.cwd() / "World_bank_Macro_Dashboard-final",
-        here / "extracted_wb" / "World_bank_Macro_Dashboard-final",
+        Path.cwd() / "World_bank_Macro_Dashboard",
+        Path.cwd() / "World_bank_Macro_Dashboard",
+        here / "extracted_wb" / "World_bank_Macro_Dashboard",
     ]
     for base in candidates:
         if (base / "data" / "processed" / "world_bank_2010_2023.csv").is_file():
-            return base
-    return here.parent if (here.name == "app") else here
+            return str(base)
+    return str(here.parent if (here.name == "app") else here)
 
 
 PROJECT_ROOT = resolve_project_root()
 
 
-@st.cache_data
+@st.cache_data(show_spinner=False)
 def load_real_macro_data(root_dir: str) -> pd.DataFrame:
     base = Path(root_dir)
     csv_path = base / "data" / "processed" / "world_bank_2010_2023.csv"
@@ -495,18 +540,15 @@ def load_real_macro_data(root_dir: str) -> pd.DataFrame:
     df["Nhóm thu nhập"] = df["Nhóm thu nhập"].fillna("Chưa phân nhóm (Khuyết GDP/người)")
 
     # Gắn nhãn giai đoạn (period_comparison.csv)
-    def map_period(y: int) -> str:
-        if y <= 2014:
-            return "2010-2014"
-        if y <= 2019:
-            return "2015-2019"
-        return "2020-2023"
-
-    df["Giai đoạn"] = df["Năm"].apply(map_period)
+    df["Giai đoạn"] = np.select(
+        [df["Năm"] <= 2014, df["Năm"] <= 2019],
+        ["2010-2014", "2015-2019"],
+        default="2020-2023",
+    )
     return df
 
 
-@st.cache_data
+@st.cache_data(show_spinner=False)
 def load_handover_tables(root_dir: str) -> dict[str, pd.DataFrame]:
     tables_dir = Path(root_dir) / "outputs" / "tables"
     table_names = [
@@ -532,8 +574,8 @@ def load_handover_tables(root_dir: str) -> dict[str, pd.DataFrame]:
     return loaded
 
 
-df_raw = load_real_macro_data(str(PROJECT_ROOT))
-handover_tables = load_handover_tables(str(PROJECT_ROOT))
+df_raw = load_real_macro_data(PROJECT_ROOT)
+handover_tables = load_handover_tables(PROJECT_ROOT)
 
 all_incomes = [
     q for q in QUARTILE_ORDER if q in set(df_raw["Nhóm thu nhập"].unique())
@@ -555,6 +597,42 @@ if "f_highlight" not in st.session_state:
 if "f_top_n" not in st.session_state:
     st.session_state.f_top_n = 10
 
+PERIOD_PRESETS = {
+    "Toàn giai đoạn (2010–2023)": (2010, 2023),
+    "Giai đoạn 1 (2010–2014)": (2010, 2014),
+    "Giai đoạn 2 (2015–2019)": (2015, 2019),
+    "Giai đoạn 3 (2020–2023)": (2020, 2023),
+}
+
+
+def set_year_range(yr_tuple):
+    st.session_state.f_years = yr_tuple
+
+
+def render_year_popover():
+    y0, y1 = st.session_state.f_years
+    lbl = f"{y0} – {y1}" if y0 != y1 else f"Năm {y0}"
+    with st.popover(lbl, use_container_width=True):
+        st.caption("Chọn nhanh theo chu kỳ nghiên cứu:")
+        for p_name, p_range in PERIOD_PRESETS.items():
+            clamped = (max(min_yr, p_range[0]), min(max_yr, p_range[1]))
+            is_active = (y0, y1) == clamped
+            st.button(
+                f"✓ {p_name}" if is_active else p_name,
+                key=f"btn_yr_{p_range[0]}_{p_range[1]}",
+                on_click=set_year_range,
+                args=(clamped,),
+                type="primary" if is_active else "secondary",
+                use_container_width=True,
+            )
+        st.markdown("---")
+        st.slider(
+            "Hoặc kéo chọn khoảng năm tùy chỉnh",
+            min_value=min_yr,
+            max_value=max_yr,
+            key="f_years",
+        )
+
 
 def set_all_incomes(val: bool):
     for inc in all_incomes:
@@ -573,9 +651,9 @@ def reset_filters():
 # 5. VÙNG TRÁI: SIDEBAR XANH DƯƠNG GỌN SẠCH — 4 NÚT TAB ĐIỀU HƯỚNG CĂN THẲNG LỀ TRÁI
 # ==============================================================================
 NAV_TABS = [
-    "XU HƯỚNG & TĂNG TRƯỞNG (US1)",
-    "THẤT NGHIỆP & THU NHẬP (US2)",
-    "DỮ LIỆU KHUYẾT",
+    "XU HƯỚNG & TĂNG TRƯỞNG",
+    "THẤT NGHIỆP & THU NHẬP",
+    "CHẤT LƯỢNG DỮ LIỆU",
     "BẢN ĐỒ KHÔNG GIAN",
 ]
 
@@ -584,7 +662,7 @@ if "active_idx" not in st.session_state:
 
 with st.sidebar:
     st.markdown("## 🌐 WB MACRO")
-    st.caption("Dashboard Phân tích kinh tế toàn cầu")
+    st.caption("Growth · Inflation · Labor")
     st.markdown("---")
     for idx, tab_label in enumerate(NAV_TABS, start=1):
         btn_type = "primary" if st.session_state.active_idx == idx else "secondary"
@@ -596,16 +674,13 @@ active_idx = st.session_state.active_idx
 
 
 # ==============================================================================
-# 6. THẺ HEADER ĐỀ TÀI 1 DÒNG + THANH BỘ LỌC NGỮ CẢNH PHÍA TRÊN BÊN PHẢI
-# ==============================================================================
-# ==============================================================================
 # 6. THANH BREADCRUMB (TÊN DASHBOARD / TÊN TAB) + MỐC DỮ LIỆU BÊN PHẢI
 # ==============================================================================
 TAB_DISPLAY_NAMES = {
     1: "Xu hướng & Tăng trưởng (US1)",
     2: "Thất nghiệp & Thu nhập (US2)",
-    3: "Dữ liệu khuyết (RQ5)",
-    4: "Bản đồ không gian (Mở rộng)",
+    3: "Chất lượng dữ liệu",
+    4: "Bản đồ không gian",
 }
 current_tab_title = TAB_DISPLAY_NAMES.get(active_idx, "")
 
@@ -634,6 +709,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+
 def render_income_popover():
     cur_incs = [inc for inc in all_incomes if st.session_state[f"inc_{inc}"]]
     if len(cur_incs) == len(all_incomes):
@@ -656,18 +732,18 @@ with st.container(border=True):
     hdr_left, hdr_right = st.columns([4.2, 1.3])
     with hdr_left:
         if active_idx == 1:
-            st.markdown('<div class="top-filter-header">Phạm vi dữ liệu tăng trưởng & lạm phát</div>', unsafe_allow_html=True)
+            st.markdown('<div class="top-filter-header">Phạm vi dữ liệu xu hướng & tăng trưởng</div>', unsafe_allow_html=True)
         elif active_idx == 2:
-            st.markdown('<div class="top-filter-header">Phạm vi dữ liệu lao động & thu nhập</div>', unsafe_allow_html=True)
+            st.markdown('<div class="top-filter-header">Phạm vi dữ liệu thất nghiệp & thu nhập</div>', unsafe_allow_html=True)
         elif active_idx == 3:
-            st.markdown('<div class="top-filter-header">Phạm vi đánh giá độ phủ dữ liệu</div>', unsafe_allow_html=True)
+            st.markdown('<div class="top-filter-header">Phạm vi đánh giá chất lượng dữ liệu</div>', unsafe_allow_html=True)
         elif active_idx == 4:
             st.markdown('<div class="top-filter-header">Phạm vi hiển thị trên bản đồ</div>', unsafe_allow_html=True)
     with hdr_right:
         st.button("↺ Đặt lại bộ lọc", on_click=reset_filters, use_container_width=True)
 
     if active_idx in [1, 2]:
-        fc1, fc2, fc3, fc4, fc5 = st.columns([1.25, 1.15, 1.3, 1.15, 0.85])
+        fc1, fc2, fc3, fc4, fc5 = st.columns([1.15, 1.25, 1.05, 1.05, 1.15])
         with fc1:
             st.multiselect(
                 "Quốc gia",
@@ -679,7 +755,8 @@ with st.container(border=True):
             st.markdown('<div class="filter-col-label">Nhóm thu nhập GDP/người</div>', unsafe_allow_html=True)
             render_income_popover()
         with fc3:
-            st.slider("Giai đoạn năm", min_value=min_yr, max_value=max_yr, key="f_years")
+            st.markdown('<div class="filter-col-label">Giai đoạn năm</div>', unsafe_allow_html=True)
+            render_year_popover()
         with fc4:
             st.selectbox("Quốc gia nổi bật", options=all_countries, key="f_highlight")
         with fc5:
@@ -698,7 +775,8 @@ with st.container(border=True):
             st.markdown('<div class="filter-col-label">Nhóm thu nhập GDP/người</div>', unsafe_allow_html=True)
             render_income_popover()
         with fc3:
-            st.slider("Giai đoạn năm", min_value=min_yr, max_value=max_yr, key="f_years")
+            st.markdown('<div class="filter-col-label">Giai đoạn năm</div>', unsafe_allow_html=True)
+            render_year_popover()
 
     elif active_idx == 4:
         fc1, fc2, fc3 = st.columns([1.4, 1.3, 1.3])
@@ -723,21 +801,21 @@ sel_highlight = st.session_state.f_highlight
 sel_top_n = st.session_state.f_top_n
 
 # Lọc dữ liệu an toàn
-df_base = df_raw[df_raw["Nhóm thu nhập"].isin(sel_incomes)].copy()
+df_base = df_raw[df_raw["Nhóm thu nhập"].isin(sel_incomes)]
 if sel_countries:
-    df_base = df_base[df_base["Quốc gia"].isin(sel_countries)].copy()
+    df_base = df_base[df_base["Quốc gia"].isin(sel_countries)]
 
 if df_base.empty:
     st.warning("Tập dữ liệu lọc đang rỗng (không có quan sát hợp lệ). Vui lòng mở bộ lọc phía trên và chọn lại hoặc nhấn **Đặt lại bộ lọc**.")
     st.stop()
 
-df_period = df_base[(df_base["Năm"] >= sel_years[0]) & (df_base["Năm"] <= sel_years[1])].copy()
+df_period = df_base[(df_base["Năm"] >= sel_years[0]) & (df_base["Năm"] <= sel_years[1])]
 if df_period.empty:
     st.warning("Không có dữ liệu trong khoảng năm đã chọn. Vui lòng điều chỉnh thanh trượt năm.")
     st.stop()
 
 latest_yr = int(df_period["Năm"].max())
-df_latest = df_period[df_period["Năm"] == latest_yr].copy()
+df_latest = df_period[df_period["Năm"] == latest_yr]
 
 
 # ==============================================================================
@@ -747,7 +825,8 @@ df_latest = df_period[df_period["Năm"] == latest_yr].copy()
 # ------------------------------------------------------------------------------
 # TAB 1: XU HƯỚNG & TĂNG TRƯỞNG – LẠM PHÁT (USER STORY 1 · RQ1, RQ2, RQ4)
 # ------------------------------------------------------------------------------
-if active_idx == 1:
+@st.fragment
+def render_tab_1():
     valid_g_s = df_latest["Tăng trưởng GDP (%)"].dropna()
     valid_i_s = df_latest["Lạm phát CPI (%)"].dropna()
 
@@ -767,13 +846,13 @@ if active_idx == 1:
         render_kpi_card(
             f"{med_g:+.2f}%" if pd.notna(med_g) else "N/A",
             f"Trung vị GDP",
-            f"{sel_highlight}: <b style='color:{COLORS['highlight']};'>{f'{hl_g:+.2f}%' if pd.notna(hl_g) else 'Khuyết'}</b> · IQR [{q25_g:.1f}%, {q75_g:.1f}%]" if pd.notna(med_g) else "Không có dữ liệu",
+            f"{sel_highlight}: <b style='color:{COLORS['highlight']};'>{f'{hl_g:+.2f}%' if pd.notna(hl_g) else 'Khuyết'}</b><br>IQR [{q25_g:.1f}%, {q75_g:.1f}%]" if pd.notna(med_g) else "Không có dữ liệu",
         )
     with k2:
         render_kpi_card(
             f"{med_i:.2f}%" if pd.notna(med_i) else "N/A",
             f"Trung vị CPI",
-            f"{sel_highlight}: <b style='color:{COLORS['highlight']};'>{f'{hl_i:.2f}%' if pd.notna(hl_i) else 'Khuyết'}</b> · IQR [{q25_i:.1f}%, {q75_i:.1f}%]" if pd.notna(med_i) else "Không có dữ liệu",
+            f"{sel_highlight}: <b style='color:{COLORS['highlight']};'>{f'{hl_i:.2f}%' if pd.notna(hl_i) else 'Khuyết'}</b><br>IQR [{q25_i:.1f}%, {q75_i:.1f}%]" if pd.notna(med_i) else "Không có dữ liệu",
             is_warn=True,
         )
     with k3:
@@ -961,19 +1040,21 @@ if active_idx == 1:
 
     with r2_right:
         with st.container(border=True):
-            st.markdown(
-                """
-                <div style="margin-bottom: 6px;">
-                    <div style="font-size: 1.05rem; font-weight: 700; color: #0F172A; line-height: 1.3;">
-                        4. So sánh 3 giai đoạn chu kỳ
+            t1_hdr, t1_dl = st.columns([3.2, 1.1])
+            with t1_hdr:
+                st.markdown(
+                    """
+                    <div style="margin-bottom: 6px;">
+                        <div style="font-size: 1.05rem; font-weight: 700; color: #0F172A; line-height: 1.3;">
+                            4. So sánh 3 giai đoạn chu kỳ
+                        </div>
+                        <div style="font-size: 0.88rem; font-weight: 500; color: #475569; margin-top: 2px;">
+                            2010-2014 · 2015-2019 · 2020-2023
+                        </div>
                     </div>
-                    <div style="font-size: 0.88rem; font-weight: 500; color: #475569; margin-top: 2px;">
-                        2010–2014 · 2015–2019 · 2020–2023
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+                    """,
+                    unsafe_allow_html=True,
+                )
 
             if "period_comparison.csv" in handover_tables:
                 pc_df = handover_tables["period_comparison.csv"].copy()
@@ -987,12 +1068,22 @@ if active_idx == 1:
                 display_df = pc_df[["Chỉ số", "Period", "N", "Mean", "Median"]].rename(
                     columns={"Period": "Giai đoạn", "Mean": "Trung bình", "Median": "Trung vị"}
                 )
-                display_df.index = pd.Index(range(1, len(display_df) + 1), name="STT")
+
+                with t1_dl:
+                    st.download_button(
+                        "⬇ CSV",
+                        data=display_df.to_csv(index=False).encode("utf-8-sig"),
+                        file_name="so_sanh_3_giai_doan_chu_ky.csv",
+                        mime="text/csv",
+                        key="dl_tab1_period",
+                        use_container_width=True,
+                    )
 
                 st.dataframe(
                     display_df.style.format({"Trung bình": "{:,.2f}", "Trung vị": "{:,.2f}"}),
                     use_container_width=True,
                     height=272,
+                    hide_index=True,
                 )
             else:
                 tbl_df = (
@@ -1000,17 +1091,29 @@ if active_idx == 1:
                     .dropna(subset=["Tăng trưởng GDP (%)"])
                     .sort_values("Tăng trưởng GDP (%)", ascending=False)
                 )
-                tbl_df.index = pd.Index(range(1, len(tbl_df) + 1), name="Hạng")
+
+                with t1_dl:
+                    st.download_button(
+                        "⬇ CSV",
+                        data=tbl_df.to_csv(index=False).encode("utf-8-sig"),
+                        file_name=f"xep_hang_tang_truong_gdp_{latest_yr}.csv",
+                        mime="text/csv",
+                        key="dl_tab1_fallback",
+                        use_container_width=True,
+                    )
 
                 st.dataframe(
                     tbl_df,
                     use_container_width=True,
                     height=272,
+                    hide_index=True,
                 )
+
 # ------------------------------------------------------------------------------
 # TAB 2: THẤT NGHIỆP & THU NHẬP (USER STORY 2 · RQ3 & RQ4)
 # ------------------------------------------------------------------------------
-elif active_idx == 2:
+@st.fragment
+def render_tab_2():
     valid_u_s = df_latest["Tỷ lệ thất nghiệp (%)"].dropna()
     valid_p_s = df_latest["GDP bình quân (USD)"].dropna()
 
@@ -1030,13 +1133,13 @@ elif active_idx == 2:
         render_kpi_card(
             f"{med_u:.2f}%" if pd.notna(med_u) else "N/A",
             f"Trung vị thất nghiệp",
-            f"{sel_highlight}: <b style='color:{COLORS['highlight']};'>{f'{hl_u:.2f}%' if pd.notna(hl_u) else 'Khuyết'}</b> · IQR [{q25_u:.1f}%, {q75_u:.1f}%]" if pd.notna(med_u) else "Không có dữ liệu",
+            f"{sel_highlight}: <b style='color:{COLORS['highlight']};'>{f'{hl_u:.2f}%' if pd.notna(hl_u) else 'Khuyết'}</b><br>IQR [{q25_u:.1f}%, {q75_u:.1f}%]" if pd.notna(med_u) else "Không có dữ liệu",
         )
     with k2:
         render_kpi_card(
             f"${med_p:,.0f}" if pd.notna(med_p) else "N/A",
             f"Trung vị GDP/người",
-            f"{sel_highlight}: <b style='color:{COLORS['highlight']};'>{f'${hl_p:,.0f}' if pd.notna(hl_p) else 'Khuyết'}</b> · IQR [${q25_p:,.0f}, ${q75_p:,.0f}]" if pd.notna(med_p) else "Không có dữ liệu",
+            f"{sel_highlight}: <b style='color:{COLORS['highlight']};'>{f'${hl_p:,.0f}' if pd.notna(hl_p) else 'Khuyết'}</b><br>IQR [${q25_p:,.0f}, ${q75_p:,.0f}]" if pd.notna(med_p) else "Không có dữ liệu",
             is_warn=True,
         )
     with k3:
@@ -1167,7 +1270,10 @@ elif active_idx == 2:
 
     with r2_r2:
         with st.container(border=True):
-            st.markdown("**4. Thống kê thất nghiệp theo mức thu nhập**")
+            t2_hdr, t2_dl = st.columns([3.2, 1.1])
+            with t2_hdr:
+                st.markdown("**4. Thống kê thất nghiệp theo mức thu nhập**")
+
             if "rq3_quartile_spread.csv" in handover_tables:
                 q_tbl = handover_tables["rq3_quartile_spread.csv"].rename(
                     columns={
@@ -1182,7 +1288,16 @@ elif active_idx == 2:
                 display_q = q_tbl[
                     ["Tứ phân vị GDP/người", "N quan sát", "Q25 (%)", "Trung vị (%)", "Q75 (%)", "IQR (%)"]
                 ].copy()
-                display_q.index = pd.Index(range(1, len(display_q) + 1), name="STT")
+
+                with t2_dl:
+                    st.download_button(
+                        "⬇ CSV",
+                        data=display_q.to_csv(index=False).encode("utf-8-sig"),
+                        file_name="thong_ke_that_nghiep_nhom_thu_nhap.csv",
+                        mime="text/csv",
+                        key="dl_tab2_quartile",
+                        use_container_width=True,
+                    )
 
                 st.dataframe(
                     display_q.style.format(
@@ -1190,6 +1305,7 @@ elif active_idx == 2:
                     ),
                     use_container_width=True,
                     height=290,
+                    hide_index=True,
                 )
             else:
                 ts_u = (
@@ -1197,18 +1313,30 @@ elif active_idx == 2:
                     .agg(median="median", q25=lambda s: s.quantile(0.25), q75=lambda s: s.quantile(0.75))
                     .reset_index()
                 )
-                ts_u.index = pd.Index(range(1, len(ts_u) + 1), name="STT")
+
+                with t2_dl:
+                    st.download_button(
+                        "⬇ CSV",
+                        data=ts_u.to_csv(index=False).encode("utf-8-sig"),
+                        file_name=f"dien_bien_that_nghiep_{sel_years[0]}_{sel_years[1]}.csv",
+                        mime="text/csv",
+                        key="dl_tab2_fallback",
+                        use_container_width=True,
+                    )
 
                 st.dataframe(
                     ts_u,
                     use_container_width=True,
                     height=290,
+                    hide_index=True,
                 )
+
 
 # ------------------------------------------------------------------------------
 # TAB 3: DỮ LIỆU KHUYẾT (EDA DỮ LIỆU THIẾU & TRẢ LỜI RQ5)
 # ------------------------------------------------------------------------------
-elif active_idx == 3:
+@st.fragment
+def render_tab_3():
     ind_cols = ["Tăng trưởng GDP (%)", "Lạm phát CPI (%)", "Tỷ lệ thất nghiệp (%)", "GDP bình quân (USD)"]
     total_cells = len(df_period) * len(ind_cols)
     miss_cells = int(df_period[ind_cols].isna().sum().sum())
@@ -1242,7 +1370,7 @@ elif active_idx == 3:
             "Quốc gia & vùng lãnh thổ",
             "Định danh mã quốc gia đủ 100%",
         )
-    
+
     r1_l3, r1_r3 = st.columns([1.35, 1.0])
     with r1_l3:
         with st.container(border=True):
@@ -1286,9 +1414,13 @@ elif active_idx == 3:
             st.plotly_chart(fig_vm, use_container_width=True)
 
     r2_l3, r2_r3 = st.columns([1.0, 1.35])
+    r2_l3, r2_r3 = st.columns([1.0, 1.35])
     with r2_l3:
         with st.container(border=True):
-            st.markdown("**3. Bảng số quan sát hợp lệ theo nhóm thu nhập**")
+            t3_l_hdr, t3_l_dl = st.columns([3.0, 1.15])
+            with t3_l_hdr:
+                st.markdown("**3. Bảng số quan sát hợp lệ theo nhóm thu nhập**")
+
             rows_q = []
             for inc in all_incomes:
                 sub = df_period[df_period["Nhóm thu nhập"] == inc]
@@ -1303,11 +1435,26 @@ elif active_idx == 3:
                         "% Khuyết TB": f"{sub[ind_cols].isna().mean().mean() * 100:.1f}%",
                     }
                 )
-            st.dataframe(pd.DataFrame(rows_q), use_container_width=True, height=265, hide_index=True)
+            df_rows_q = pd.DataFrame(rows_q)
+
+            with t3_l_dl:
+                st.download_button(
+                    "⬇ CSV",
+                    data=df_rows_q.to_csv(index=False).encode("utf-8-sig"),
+                    file_name=f"so_quan_sat_hop_le_nhom_thu_nhap_{sel_years[0]}_{sel_years[1]}.csv",
+                    mime="text/csv",
+                    key="dl_tab3_valid_n",
+                    use_container_width=True,
+                )
+
+            st.dataframe(df_rows_q, use_container_width=True, height=265, hide_index=True)
 
     with r2_r3:
         with st.container(border=True):
-            st.markdown("**4. Bảng kiểm định chất lượng toàn bộ 16 cột**")
+            t3_r_hdr, t3_r_dl = st.columns([3.3, 1.05])
+            with t3_r_hdr:
+                st.markdown("**4. Bảng kiểm định chất lượng toàn bộ 16 cột**")
+
             if "data_quality_summary.csv" in handover_tables:
                 dq_df = handover_tables["data_quality_summary.csv"][
                     ["column_name", "role", "valid_count", "missing_count", "missing_pct", "missing_warning"]
@@ -1318,9 +1465,20 @@ elif active_idx == 3:
                         "valid_count": "N hợp lệ",
                         "missing_count": "Ô khuyết",
                         "missing_pct": "% Khuyết",
-                        "missing_warning": "Đánh giá TV1",
+                        "missing_warning": "Đánh giá",
                     }
                 )
+
+                with t3_r_dl:
+                    st.download_button(
+                        "⬇ CSV",
+                        data=dq_df.to_csv(index=False).encode("utf-8-sig"),
+                        file_name="kiem_dinh_chat_luong_16_cot.csv",
+                        mime="text/csv",
+                        key="dl_tab3_dq",
+                        use_container_width=True,
+                    )
+
                 st.dataframe(
                     dq_df.style.format({"% Khuyết": "{:.2f}%"}),
                     use_container_width=True,
@@ -1334,7 +1492,8 @@ elif active_idx == 3:
 # ------------------------------------------------------------------------------
 # TAB 4: BẢN ĐỒ KHÔNG GIAN (MỞ RỘNG · TV2 + PHƯƠNG ÁN DỰ PHÒNG)
 # ------------------------------------------------------------------------------
-elif active_idx == 4:
+@st.fragment
+def render_tab_4():
     ind_cols = ["Tăng trưởng GDP (%)", "Lạm phát CPI (%)", "Tỷ lệ thất nghiệp (%)", "GDP bình quân (USD)"]
 
     c_m1, c_m2, c_m3, c_m4 = st.columns([1.15, 0.85, 1.15, 1.25])
@@ -1351,9 +1510,10 @@ elif active_idx == 4:
             ["Bản đồ thế giới", "Biểu đồ xếp hạng"],
             horizontal=True,
             label_visibility="collapsed",
-            key="map_mode",)
+            key="map_mode",
+        )
 
-    df_map = df_base[df_base["Năm"] == map_year].dropna(subset=[map_var]).copy()
+    df_map = df_base[df_base["Năm"] == map_year].dropna(subset=[map_var])
     med_m = df_map[map_var].median() if not df_map.empty else np.nan
     hl_m_row = df_map[df_map["Quốc gia"] == sel_highlight]
     hl_m_val = hl_m_row[map_var].values[0] if not hl_m_row.empty else np.nan
@@ -1364,29 +1524,13 @@ elif active_idx == 4:
             f"Trung vị {map_var.split(' (')[0]}",
             f"{sel_highlight}: <b style='color:{COLORS['highlight']};'>{f'{hl_m_val:,.2f}' if pd.notna(hl_m_val) else 'Khuyết'}</b> · <b>{len(df_map)}</b> quốc gia",
         )
-        
+
     with st.container(border=True):
         if map_mode == "Bản đồ thế giới" and not df_map.empty:
             st.markdown("**Bản đồ không gian**")
-            fig_choro = px.choropleth(
-                df_map,
-                locations="Mã ISO",
-                color=map_var,
-                hover_name="Quốc gia",
-                hover_data={"Nhóm thu nhập": True, "iso2_upper": True, "Mã ISO": True, map_var: ":.2f"},
-                color_continuous_scale=CHORO_SCALE,
-            )
-            fig_choro.update_layout(
-                height=495,
-                margin=dict(l=0, r=0, t=8, b=0),
-                paper_bgcolor="rgba(0,0,0,0)",
-                font=dict(size=13.5),
-                geo=dict(
-                    showframe=False,
-                    showcoastlines=True,
-                    coastlinecolor="#CBD5E1",
-                    projection_type="equirectangular",
-                ),
+            fig_choro = build_choropleth_fig(
+                df_map[["Mã ISO", "Quốc gia", "Nhóm thu nhập", "iso2_upper", map_var]],
+                map_var,
             )
             st.plotly_chart(fig_choro, use_container_width=True)
         else:
@@ -1426,3 +1570,13 @@ elif active_idx == 4:
             )
             fig_fb = apply_tufte_style(fig_fb, height=bar_height, show_legend=False)
             st.plotly_chart(fig_fb, use_container_width=True)
+
+
+if active_idx == 1:
+    render_tab_1()
+elif active_idx == 2:
+    render_tab_2()
+elif active_idx == 3:
+    render_tab_3()
+elif active_idx == 4:
+    render_tab_4()
