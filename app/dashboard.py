@@ -634,7 +634,7 @@ def build_tab1_area_fig(
             fill="toself",
             fillcolor="rgba(0, 114, 178, 0.14)",
             line=dict(color="rgba(255,255,255,0)"),
-            name="Dải Q25–Q75",
+            name="Dải Q25-Q75",
             hoverinfo="skip",
         )
     )
@@ -934,10 +934,10 @@ for _persist_k in ["f_countries", "f_years", "f_focus_year", "f_highlight", "f_t
         st.session_state[_persist_k] = st.session_state[_persist_k]
 
 PERIOD_PRESETS = {
-    "Toàn giai đoạn (2010–2023)": (2010, 2023),
-    "Giai đoạn 1 (2010–2014)": (2010, 2014),
-    "Giai đoạn 2 (2015–2019)": (2015, 2019),
-    "Giai đoạn 3 (2020–2023)": (2020, 2023),
+    "Toàn giai đoạn (2010-2023)": (2010, 2023),
+    "Giai đoạn 1 (2010-2014)": (2010, 2014),
+    "Giai đoạn 2 (2015-2019)": (2015, 2019),
+    "Giai đoạn 3 (2020-2023)": (2020, 2023),
 }
 
 
@@ -954,7 +954,7 @@ def set_year_range(yr_tuple):
 
 def render_year_popover():
     y0, y1 = st.session_state.f_years
-    lbl = f"{y0} – {y1}" if y0 != y1 else f"Năm {y0}"
+    lbl = f"{y0} - {y1}" if y0 != y1 else f"Năm {y0}"
     with st.popover(lbl, **W):
         st.caption("Chọn nhanh theo chu kỳ nghiên cứu:")
         for p_name, p_range in PERIOD_PRESETS.items():
@@ -995,7 +995,7 @@ def reset_filters():
 
 
 # ==============================================================================
-# 5. VÙNG TRÁI: SIDEBAR XANH DƯƠNG GỌN SẠCH — 4 NÚT TAB ĐIỀU HƯỚNG CĂN THẲNG LỀ TRÁI
+# 5. VÙNG TRÁI: SIDEBAR XANH DƯƠNG GỌN SẠCH - 4 NÚT TAB ĐIỀU HƯỚNG CĂN THẲNG LỀ TRÁI
 # ==============================================================================
 NAV_TABS = [
     "XU HƯỚNG & TĂNG TRƯỞNG",
@@ -1099,7 +1099,7 @@ st.markdown(
 def render_income_popover():
     cur_incs = [inc for inc in all_incomes if st.session_state[f"inc_{inc}"]]
     if len(cur_incs) == len(all_incomes):
-        lbl = "Tất cả (Q1–Q4 & Khuyết)"
+        lbl = "Tất cả (Q1-Q4 & Khuyết)"
     else:
         short_names = [i.split(" ")[0] if i.startswith("Q") else "Khuyết" for i in cur_incs]
         lbl = f"{', '.join(short_names) if short_names else 'Chưa chọn'}"
@@ -1112,7 +1112,7 @@ def render_income_popover():
         st.markdown("---")
         for inc in all_incomes:
             st.checkbox(inc, key=f"inc_{inc}")
-        st.caption("Nhóm gán theo từng dòng quốc gia–năm, nên một quốc gia có thể đổi nhóm giữa các năm.")
+        st.caption("Nhóm gán theo từng dòng quốc gia-năm, nên một quốc gia có thể đổi nhóm giữa các năm.")
 
 
 # Đảm bảo f_focus_year luôn hợp lệ trước khi render selectbox
@@ -1223,7 +1223,7 @@ if df_period.empty or latest_yr is None:
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# TAB 1: XU HƯỚNG & TĂNG TRƯỞNG – LẠM PHÁT (USER STORY 1 · RQ1, RQ2, RQ4)
+# TAB 1: XU HƯỚNG & TĂNG TRƯỞNG - LẠM PHÁT (USER STORY 1 · RQ1, RQ2, RQ4)
 # ------------------------------------------------------------------------------
 @st.fragment
 def render_tab_1():
@@ -1310,7 +1310,7 @@ def render_tab_1():
                 rq2_scope = st.selectbox(
                     "Phạm vi RQ2",
                     ["focus", "range"],
-                    format_func=lambda opt: f"Năm {latest_yr}" if opt == "focus" else f"Giai đoạn {sel_years[0]}–{sel_years[1]}",
+                    format_func=lambda opt: f"Năm {latest_yr}" if opt == "focus" else f"Giai đoạn {sel_years[0]}-{sel_years[1]}",
                     label_visibility="collapsed",
                     key="rq2_scope",
                 )
@@ -1327,7 +1327,7 @@ def render_tab_1():
             n_miss_rq2 = n_total_scope - n_pair_rq2
 
             if n_pair_rq2 == 0:
-                st.info("Không có quan sát hợp lệ cho cặp Tăng trưởng GDP – Lạm phát CPI trong phạm vi đã chọn.")
+                st.info("Không có quan sát hợp lệ cho cặp Tăng trưởng GDP - Lạm phát CPI trong phạm vi đã chọn.")
             else:
                 if n_pair_rq2 < 5:
                     st.warning(f"Chỉ có N = {n_pair_rq2} quan sát; kết quả chỉ mang tính tham khảo.")
@@ -1346,7 +1346,7 @@ def render_tab_1():
                 if n_pair_rq2 >= 3:
                     r_rq2, rho_rq2 = compute_corr_metrics(sc_df["Tăng trưởng GDP (%)"], sc_df["Lạm phát CPI (%)"])
                     warn_corr = " · <i>(N < 10: tương quan không đáng tin cậy)</i>" if n_pair_rq2 < 10 else ""
-                    hidden_txt = f" (ẩn {n_hidden:,} điểm ngoài P1–P99)" if n_hidden > 0 else ""
+                    hidden_txt = f" (ẩn {n_hidden:,} điểm ngoài P1-P99)" if n_hidden > 0 else ""
                     st.markdown(
                         f"<div style='font-size:0.84rem; color:{COLORS['muted']}; margin-bottom:4px; line-height:1.5;'>"
                         f"N hợp lệ = <b>{n_pair_rq2:,}</b> · đang vẽ <b>{n_plotted:,}</b>{hidden_txt} · loại do thiếu <b>{n_miss_rq2:,}</b><br>"
@@ -1547,7 +1547,7 @@ def render_tab_2():
                 rq3_scope = st.selectbox(
                     "Phạm vi RQ3",
                     ["focus", "range"],
-                    format_func=lambda opt: f"Năm {latest_yr}" if opt == "focus" else f"Giai đoạn {sel_years[0]}–{sel_years[1]}",
+                    format_func=lambda opt: f"Năm {latest_yr}" if opt == "focus" else f"Giai đoạn {sel_years[0]}-{sel_years[1]}",
                     label_visibility="collapsed",
                     key="rq3_scope",
                 )
@@ -1561,7 +1561,7 @@ def render_tab_2():
             n_pair_rq3 = len(sc2)
 
             if n_pair_rq3 == 0:
-                st.info("Không có quan sát hợp lệ cho cặp Tỷ lệ thất nghiệp – GDP/người (> 0) trong phạm vi đã chọn.")
+                st.info("Không có quan sát hợp lệ cho cặp Tỷ lệ thất nghiệp - GDP/người (> 0) trong phạm vi đã chọn.")
             else:
                 if n_pair_rq3 < 5:
                     st.warning(f"Chỉ có N = {n_pair_rq3} quan sát; kết quả chỉ mang tính tham khảo.")
@@ -1636,11 +1636,11 @@ def render_tab_2():
             box_valid = df_period[df_period["Nhóm thu nhập"].str.startswith("Q")].dropna(subset=["Tỷ lệ thất nghiệp (%)"])
             n_box = len(box_valid)
             if n_box == 0:
-                st.info("Không có quan sát hợp lệ cho Tỷ lệ thất nghiệp theo các nhóm thu nhập Q1–Q4 trong phạm vi đã chọn.")
+                st.info("Không có quan sát hợp lệ cho Tỷ lệ thất nghiệp theo các nhóm thu nhập Q1-Q4 trong phạm vi đã chọn.")
             else:
                 if n_box < 5:
                     st.warning(f"Chỉ có N = {n_box} quan sát; kết quả chỉ mang tính tham khảo.")
-                st.caption(f"N hợp lệ (Q1–Q4) = **{n_box:,}** quan sát quốc gia-năm")
+                st.caption(f"N hợp lệ (Q1-Q4) = **{n_box:,}** quan sát quốc gia-năm")
                 fig_box = build_tab2_box_fig(df_period, tuple(all_incomes))
                 st.plotly_chart(fig_box, **W)
 
@@ -1759,7 +1759,7 @@ def render_tab_3():
     with r1_l3:
         with st.container(border=True):
             st.markdown(f"**1. Diễn biến tỷ lệ dữ liệu khuyết theo năm ({sel_years[0]}-{sel_years[1]})**")
-            st.caption(f"N = **{len(df_period):,}** quan sát quốc gia–năm")
+            st.caption(f"N = **{len(df_period):,}** quan sát quốc gia-năm")
             fig_ym = build_tab3_miss_line_fig(df_period, tuple(ind_cols))
             st.plotly_chart(fig_ym, **W)
 
@@ -1788,7 +1788,7 @@ def render_tab_3():
                     textfont=dict(size=12.5),
                     customdata=np.column_stack([df_vs["Biến"], df_vs["N hợp lệ"]]),
                     hovertemplate=(
-                        "<b>%{customdata[0]}</b>" + f" ({sel_years[0]}–{sel_years[1]})<br>"
+                        "<b>%{customdata[0]}</b>" + f" ({sel_years[0]}-{sel_years[1]})<br>"
                         "Tỷ lệ khuyết: %{x:.2f}% (N hợp lệ = %{customdata[1]:,})<extra></extra>"
                     ),
                 )
